@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mohsin Javaid | Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+/* ================= THEME VARIABLES ================= */
+:root{
+    --bg:#f9fafb;
+    --card:#ffffff;
+    --text:#1f2933;
+    --muted:#4b5563;
+    --primary:#2563eb;
+    --border:#e5e7eb;
+    --accent:#8b5cf6;
+}
+body.dark{
+    --bg:#0f172a;
+    --card:#111827;
+    --text:#e5e7eb;
+    --muted:#9ca3af;
+    --primary:#38bdf8;
+    --border:#1f2937;
+    --accent:#f472b6;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Inter',sans-serif;}
+body{
+    background:var(--bg);
+    color:var(--text);
+    transition:0.3s;
+}
+
+/* ================= NAVBAR ================= */
+header{
+    position:sticky;
+    top:0;
+    background:var(--card);
+    padding:18px 60px;
+    box-shadow:0 2px 10px rgba(0,0,0,.08);
+    z-index:100;
+}
+nav{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+.logo{
+    font-size:22px;
+    font-weight:700;
+    color:var(--primary);
+    transition: transform 0.3s ease, color 0.3s ease;
+    cursor:pointer;
+}
+.logo:hover{
+    transform: scale(1.1);
+    color: var(--accent);
+}
+nav ul{
+    list-style:none;
+    display:flex;
+    gap:30px;
+}
+nav ul li a{
+    text-decoration:none;
+    color:var(--text);
+    font-weight:500;
+}
+.toggle{
+    cursor:pointer;
+    padding:8px 14px;
+    border-radius:6px;
+    border:1px solid var(--border);
+    background:var(--card);
+}
+
+/* ================= HERO ================= */
+.hero{
+    min-height:90vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:80px 40px;
+    position:relative;
+    overflow:hidden;
+}
+/* Floating animated shapes */
+.floating-shape{
+    position:absolute;
+    width:100px;
+    height:100px;
+    border-radius:50%;
+    background:rgba(100,255,218,0.08);
+    animation:float 8s ease-in-out infinite alternate;
+}
+.floating-shape.one{top:10%;left:15%;animation-delay:0s;}
+.floating-shape.two{top:40%;right:10%;animation-delay:2s;}
+.floating-shape.three{bottom:10%;left:25%;animation-delay:4s;}
+.floating-shape.four{bottom:20%;right:20%;animation-delay:6s;}
+@keyframes float{
+    0%{transform:translateY(0) rotate(0deg);}
+    50%{transform:translateY(-30px) rotate(180deg);}
+    100%{transform:translateY(0) rotate(360deg);}
+}
+
+.hero-card{
+    position:relative;
+    background:var(--card);
+    padding:60px;
+    border-radius:18px;
+    max-width:1050px;
+    width:100%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:40px;
+    animation:fadeUp 1s ease;
+}
+.hero-card::before{
+    content:"";
+    position:absolute;
+    inset:-2px;
+    border-radius:20px;
+    background:linear-gradient(120deg,var(--primary),var(--accent),var(--primary));
+    background-size:300% 300%;
+    animation:borderMove 6s linear infinite;
+    z-index:-1;
+}
+
+.hero-text h1{font-size:42px;}
+.hero-text span{color:var(--primary);}
+.hero-text p{margin:18px 0;font-size:18px;color:var(--muted);}
+.typing{
+    color:var(--primary);
+    font-weight:600;
+    border-right:3px solid var(--primary);
+    padding-right:5px;
+    animation:blink 0.8s infinite;
+}
+.btn{
+    display:inline-block;
+    margin-top:20px;
+    padding:12px 28px;
+    background:var(--primary);
+    color:white;
+    text-decoration:none;
+    border-radius:6px;
+    font-weight:600;
+}
+.hero-img img{
+    width:100px;
+    border-radius:14px;
+    box-shadow:0 20px 40px rgba(0,0,0,.25);
+}
+
+/* ================= SECTIONS ================= */
+section{
+    padding:90px 60px;
+    text-align:center;
+    opacity:0;
+    transform:translateY(40px);
+    transition:0.8s;
+    position:relative;
+}
+section.show{
+    opacity:1;
+    transform:translateY(0);
+}
+section h2{font-size:32px;margin-bottom:16px;}
+section p{max-width:900px;margin:0 auto;color:var(--muted);font-size:17px;}
+#about p{
+    text-align: justify;
+    text-justify: inter-word;
+}
+/* ================= CARDS ================= */
+.card-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:25px;
+    margin-top:40px;
+}
+.card{
+    background:var(--card);
+    padding:28px;
+    border-radius:14px;
+    box-shadow:0 15px 35px rgba(0,0,0,.12);
+    text-align:left;
+    transition:.3s;
+    position:relative;
+    overflow:hidden;
+}
+.card:hover{transform:translateY(-8px);}
+.card h3{margin-bottom:10px;color:var(--primary);}
+.card::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:linear-gradient(120deg,var(--primary),var(--accent));
+    opacity:0;
+    transition:0.5s;
+}
+.card:hover::after{opacity:0.08;}
+
+/* ================= SKILL BARS ================= */
+.skill-bar{
+    background:var(--border);
+    border-radius:12px;
+    overflow:hidden;
+    margin-top:12px;
+    height:20px;
+    position:relative;
+}
+.skill-bar-inner{
+    height:100%;
+    width:0;
+    border-radius:12px;
+    position:relative;
+    overflow:hidden;
+}
+.skill-bar-inner::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:linear-gradient(90deg,var(--primary),var(--accent));
+    transform:translateX(-100%);
+    animation:none;
+}
+.skill-bar-text{
+    position:absolute;
+    right:10px;
+    top:0;
+    color:var(--text);
+    font-size:14px;
+    font-weight:600;
+}
+
+/* ================= FOOTER ================= */
+footer{
+    background:var(--card);
+    padding:30px;
+    text-align:center;
+    color:var(--muted);
+}
+
+/* ================= ANIMATIONS ================= */
+@keyframes fadeUp{
+    from{opacity:0;transform:translateY(40px);}
+    to{opacity:1;transform:translateY(0);}
+}
+@keyframes borderMove{
+    0%{background-position:0% 50%}
+    50%{background-position:100% 50%}
+    100%{background-position:0% 50%}
+}
+@keyframes blink{50%{border-color:transparent;}}
+@keyframes fillSkill{
+    from{transform:translateX(-100%);}
+    to{transform:translateX(0);}
+}
+
+/* ================= RESPONSIVE ================= */
+@media(max-width:900px){
+.hero-card{flex-direction:column;text-align:center;}
+}
+
+/* Smooth scroll */
+html {
+    scroll-behavior: smooth;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<nav>
+    <a href="#" class="logo">Mohsin Javaid</a>
+    <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#work">Experties</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#why">Why Me</a></li>
+    </ul>
+    <button class="toggle" onclick="toggleTheme()">🌙 / ☀️</button>
+</nav>
+</header>
+
+<section class="hero show">
+<div class="floating-shape one"></div>
+<div class="floating-shape two"></div>
+<div class="floating-shape three"></div>
+<div class="floating-shape four"></div>
+
+<div class="hero-card">
+    <div class="hero-text">
+        <h1>Hi, I'm <span>Mohsin Javaid</span></h1>
+        <p><span class="typing" id="typing"></span></p>
+        <p>
+            Computer Engineering graduate with hands-on experience in backend systems,
+            database development, networking, and enterprise IT environments.
+        </p>
+        <a href="images/CV of mohsin javaid.pdf" class="btn" download>Download CV</a>
+    </div>
+    <div class="hero-img">
+        <img src="images/profile.JPG" alt="Mohsin Javaid">
+    </div>
+</div>
+</section>
+
+<section id="about">
+<h2>Professional Summary</h2>
+<p>
+I am a Computer Engineering graduate with hands-on experience in backend development, database management, and enterprise IT systems. I have worked across telecom, aviation, broadcasting, and academic environments, ensuring reliable, secure, and efficient solutions. I am passionate about building scalable systems, solving complex problems, and continuously improving my skills in modern technologies to deliver high-quality, real-world solutions.
+
+My experience includes designing and implementing backend systems using Python, managing relational databases like Oracle and MySQL, and supporting enterprise network infrastructures. I thrive in collaborative environments where I can contribute to projects that require analytical thinking, attention to detail, and a focus on long-term stability. I enjoy optimizing processes, streamlining workflows, and creating solutions that are both practical and future-proof.
+</p>
+</section>
+
+<section id="work">
+<h2>What I Do</h2>
+<div class="card-grid">
+    <div class="card">
+        <h3>Backend Development</h3>
+        <p>I design backend systems using Python and structured databases, ensuring reliable data processing and scalability.</p>
+    </div>
+    <div class="card">
+        <h3>Database Engineering</h3>
+        <p>I work with Oracle & MySQL databases, focusing on schema design, normalization, and secure data handling.</p>
+    </div>
+    <div class="card">
+        <h3>Networking & IT Support</h3>
+        <p>Hands-on experience with networking concepts, troubleshooting, and maintaining enterprise IT infrastructure.</p>
+    </div>
+</div>
+</section>
+
+<section id="projects">
+<h2>Projects</h2>
+<div class="card-grid">
+    <div class="card">
+        <h3>Employee Database System (PIA)</h3>
+        <p>Enterprise HR database using Oracle & PL/SQL with role-based access control.</p>
+    </div>
+    <div class="card">
+        <h3>Backend System Project</h3>
+        <p>Python backend integrated with MySQL for managing data operations efficiently.</p>
+    </div>
+    <div class="card">
+        <h3>Network Monitoring Tool</h3>
+        <p>Tool for monitoring and troubleshooting enterprise network connectivity.</p>
+    </div>
+</div>
+</section>
+
+<section id="skills">
+<h2>Skills & Technologies</h2>
+<div class="card-grid">
+    <div class="card">
+        <h3>Python & Java</h3>
+        <div class="skill-bar"><div class="skill-bar-inner" data-width="90%"></div><span class="skill-bar-text">0%</span></div>
+    </div>
+    <div class="card">
+        <h3>Databases</h3>
+        <div class="skill-bar"><div class="skill-bar-inner" data-width="85%"></div><span class="skill-bar-text">0%</span></div>
+    </div>
+    <div class="card">
+        <h3>Networking & IT</h3>
+        <div class="skill-bar"><div class="skill-bar-inner" data-width="80%"></div><span class="skill-bar-text">0%</span></div>
+    </div>
+</div>
+</section>
+
+<section id="why">
+<h2>Why Hire Me</h2>
+<div class="card-grid">
+    <div class="card">
+        <h3>Enterprise Mindset</h3>
+        <p>I understand how systems operate in real organizations, not just academic projects.</p>
+    </div>
+    <div class="card">
+        <h3>Problem Solver</h3>
+        <p>I approach challenges analytically and focus on stable, long-term solutions.</p>
+    </div>
+    <div class="card">
+        <h3>Continuous Learner</h3>
+        <p>I actively improve my skills in backend development, databases, and modern tools.</p>
+    </div>
+</div>
+</section>
+
+<footer>
+© 2026 Mohsin Javaid | Computer Engineer
+</footer>
+
+<script>
+// Typing animation
+const roles=["IT and Database Specialist","Networking Support","Web Development","Backend Developer", "Computer Engineering Solutions"];
+let i=0,j=0,del=false;
+const el=document.getElementById("typing");
+function type(){
+    if(!del && j<=roles[i].length) el.textContent=roles[i].substring(0,j++);
+    else if(del && j>=0) el.textContent=roles[i].substring(0,j--);
+    if(j===roles[i].length) del=true;
+    if(del && j===0){del=false;i=(i+1)%roles.length;}
+    setTimeout(type,120);
+}
+type();
+
+// Scroll reveal
+const sections=document.querySelectorAll("section");
+window.addEventListener("scroll",()=>{
+sections.forEach(sec=>{
+    if(sec.getBoundingClientRect().top<window.innerHeight-120){
+        sec.classList.add("show");
+    }
+});
+});
+
+// Skill bar animation with counter
+const skillBars=document.querySelectorAll(".skill-bar-inner");
+const skillTexts=document.querySelectorAll(".skill-bar-text");
+
+function animateSkills(){
+    skillBars.forEach((bar,i)=>{
+        const top=bar.getBoundingClientRect().top;
+        if(top<window.innerHeight-100 && !bar.classList.contains("filled")){
+            bar.classList.add("filled");
+            const width=bar.dataset.width;
+            bar.style.width=width;
+            let count=0;
+            const target=parseInt(width);
+            const text=skillTexts[i];
+            const interval=setInterval(()=>{
+                if(count>=target){clearInterval(interval);}
+                else{text.textContent=count + '%';count+=1;}
+            },20);
+        }
+    });
+}
+
+window.addEventListener('scroll',animateSkills);
+window.addEventListener('load',animateSkills);
+
+// Theme toggle
+function toggleTheme(){
+    if(document.body.classList.contains("dark")){
+        document.body.classList.remove("dark");
+    } else {
+        document.body.classList.add("dark");
+    }
+}
+</script>
+
+</body>
+</html>
